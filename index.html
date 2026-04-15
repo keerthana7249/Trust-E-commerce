@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Trust-Based Multi-Agent Simulation</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+    margin:0;
+}
+
+h1{
+    margin:20px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#00c6ff;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    margin-bottom:20px;
+}
+
+button:hover{
+    background:#0072ff;
+    color:white;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.round-box{
+    background:rgba(255,255,255,0.05);
+    margin:15px;
+    padding:15px;
+    border-radius:15px;
+    width:300px;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+.round-box h2{
+    border-bottom:1px solid rgba(255,255,255,0.2);
+    padding-bottom:5px;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    margin:10px 0;
+    padding:10px;
+    border-radius:10px;
+    text-align:left;
+}
+
+/* status colors */
+
+.accepted{
+    border-left:5px solid #00ff99;
+}
+
+.rejected{
+    border-left:5px solid #ff4d4d;
+}
+
+.negotiated{
+    border-left:5px solid #ffd633;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Trust-Based Multi-Agent Simulation</h1>
+
+<button onclick="location.reload()">Run Simulation</button>
+
+<div class="container">
+
+{% for round in simulation %}
+
+<div class="round-box">
+
+<h2>Round {{ round.round }}</h2>
+
+{% for item in round.data %}
+
+<div class="card 
+{% if 'Accepted' in item.status %} accepted
+{% elif 'Rejected' in item.status %} rejected
+{% else %} negotiated {% endif %}">
+
+<p><b>Seller:</b> {{ item.seller }}</p>
+<p><b>Initial Offer:</b> ₹{{ item.offer }}</p>
+<p><b>Final Price:</b> ₹{{ item.final_price }}</p>
+<p><b>Status:</b> {{ item.status }}</p>
+
+<p><b>Buyer Decision:</b> {{ item.buyer_action }}</p>
+
+<p><b>Trust:</b> {{ item.trust }}</p>
+<p><b>Reputation:</b> {{ item.reputation }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
